@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PyKul">
+  <title>PyKul – Lär dig Python</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>PyKul</h1>
+        <p>Lär dig Python basics på ett roligt sätt</p>
+      </div>
+      <button id="resetBtn" class="ghost-btn">Nollställ</button>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>XP</span>
+        <strong id="xpValue">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Nivå</span>
+        <strong id="levelValue">1</strong>
+      </article>
+      <article class="stat-card">
+        <span>Streak</span>
+        <strong id="streakValue">0 🔥</strong>
+      </article>
+      <article class="stat-card">
+        <span>Klart</span>
+        <strong id="progressValue">0%</strong>
+      </article>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="lektioner">Lektioner</button>
+      <button class="tab" data-tab="quiz">Quiz</button>
+      <button class="tab" data-tab="duell">Snabbspel</button>
+      <button class="tab" data-tab="framsteg">Framsteg</button>
+    </nav>
+
+    <main>
+      <section class="tab-panel active" id="lektioner">
+        <div id="lessonList" class="stack"></div>
+      </section>
+
+      <section class="tab-panel" id="quiz">
+        <article class="card">
+          <h2>Dagens quiz</h2>
+          <p id="quizQuestion">Laddar fråga…</p>
+          <div id="quizOptions" class="options"></div>
+          <p id="quizFeedback" class="feedback"></p>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="duell">
+        <article class="card">
+          <h2>30-sekundersduell</h2>
+          <p>Svara rätt så många gånger du kan innan tiden tar slut.</p>
+          <div class="duel-head">
+            <strong id="duelTimer">30s</strong>
+            <strong id="duelScore">Poäng: 0</strong>
+          </div>
+          <p id="duelQuestion">Tryck på start.</p>
+          <div id="duelOptions" class="options"></div>
+          <button id="startDuelBtn" class="primary-btn">Starta duell</button>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="framsteg">
+        <article class="card">
+          <h2>Dina badges</h2>
+          <div id="badgeList" class="badges"></div>
+        </article>
+        <article class="card">
+          <h2>Vad du lär dig</h2>
+          <ul class="learning-list">
+            <li>print, variabler och datatyper</li>
+            <li>if-satser och loopar</li>
+            <li>listor och dictionaries</li>
+            <li>funktioner och enkla moduler</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <template id="lessonTemplate">
+    <article class="card lesson-card">
+      <div class="lesson-top">
+        <div>
+          <span class="pill"></span>
+          <h2 class="lesson-title"></h2>
+        </div>
+        <button class="primary-btn lesson-toggle">Öppna</button>
+      </div>
+      <div class="lesson-body hidden">
+        <p class="lesson-summary"></p>
+        <pre class="code-block"></pre>
+        <p class="lesson-challenge"></p>
+        <button class="success-btn complete-btn">Markera som klar (+20 XP)</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
